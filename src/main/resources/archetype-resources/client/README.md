@@ -1,6 +1,6 @@
 # Client Module
 
-This module contains reusable client-side API types for calling `${artifactId}` from another Spring application.
+This module contains reusable client-side API types for calling `${rootArtifactId}` from another Spring application.
 
 **Responsibilities**
 
@@ -28,6 +28,7 @@ This module contains reusable client-side API types for calling `${artifactId}` 
 - This module should be usable by other applications.
 - It should not depend on `webapp`, `application`, `domain`, or adapter modules.
 - It may depend on Spring Cloud OpenFeign and resilience libraries needed by the client interface.
+- Keep `spring-boot-http-converter` and `spring-boot-starter-jackson`. Feign needs them to encode and decode payloads, and non-web consumers such as `adapters/inbound-kafka` do not get them from anywhere else.
 
 **Runtime Use**
 
@@ -40,7 +41,7 @@ In a consuming Spring Boot application, enable Feign scanning for this client:
 Configure the target service URL:
 
 ```yaml
-${artifactId}:
+${rootArtifactId}:
   client:
     url: http://localhost:8080
 ```
@@ -54,7 +55,7 @@ The client module attaches a test JAR so other services can reuse stable client 
 ```xml
 <dependency>
   <groupId>${groupId}</groupId>
-  <artifactId>${artifactId}-client</artifactId>
+  <artifactId>${rootArtifactId}-client</artifactId>
   <version>${version}</version>
   <classifier>tests</classifier>
   <scope>test</scope>

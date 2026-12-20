@@ -1,6 +1,6 @@
 # Domain Module
 
-This module contains the business model and rules for `${artifactId}`. It is the innermost layer of the hexagonal architecture.
+This module contains the business model and rules for `${rootArtifactId}`. It is the innermost layer of the hexagonal architecture.
 
 **Responsibilities**
 

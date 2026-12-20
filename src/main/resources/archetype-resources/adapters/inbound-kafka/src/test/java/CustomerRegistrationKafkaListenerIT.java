@@ -68,7 +68,7 @@ class CustomerRegistrationKafkaListenerIT {
 
     @Container
     static final KafkaContainer kafka =
-            new KafkaContainer(DockerImageName.parse("apache/kafka-native:3.8.0"));
+            new KafkaContainer(DockerImageName.parse("apache/kafka-native:4.4.0"));
 
     @DynamicPropertySource
     static void kafkaProperties(DynamicPropertyRegistry registry) {

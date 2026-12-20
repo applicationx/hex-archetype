@@ -1,6 +1,6 @@
 # Webapp Module
 
-This module is the browser frontend for `${artifactId}`. It is a Node/Vite module, not a Spring Boot service.
+This module is the browser frontend for `${rootArtifactId}`. It is a Node/Vite module, not a Spring Boot service.
 
 **Responsibilities**
 

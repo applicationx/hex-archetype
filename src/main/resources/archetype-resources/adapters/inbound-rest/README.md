@@ -1,6 +1,6 @@
 # Inbound REST Adapter Module
 
-This module is the executable Spring Boot HTTP service for `${artifactId}`. Requests enter the system here and are translated into application commands.
+This module is the executable Spring Boot HTTP service for `${rootArtifactId}`. Requests enter the system here and are translated into application commands.
 
 **Responsibilities**
 
@@ -58,7 +58,7 @@ This module is the executable Spring Boot HTTP service for `${artifactId}`. Requ
 
 **OpenAPI**
 
-This module uses `springdoc-openapi-starter-webmvc-ui` because the generated service uses Spring MVC through `spring-boot-starter-web`.
+This module uses `springdoc-openapi-starter-webmvc-ui` because the generated service uses Spring MVC through `spring-boot-starter-webmvc`.
 
 Generated applications expose:
 
@@ -66,7 +66,7 @@ Generated applications expose:
 - YAML OpenAPI document: `/v3/api-docs.yaml`
 - Swagger UI: `/swagger-ui.html`
 
-For Kubernetes, deployment-specific REST settings are supplied through Spring Cloud Config Client in this module. Keep runtime values such as CORS, servlet settings, actuator exposure, issuer URI, Swagger OAuth client, datasource URL, and public URLs in Config Server under `services/${artifactId}/${artifactId}-kubernetes.yml`.
+For Kubernetes, deployment-specific REST settings are supplied through Spring Cloud Config Client in this module. Keep runtime values such as CORS, servlet settings, actuator exposure, issuer URI, Swagger OAuth client, datasource URL, and public URLs in Config Server under `services/${rootArtifactId}/${rootArtifactId}-kubernetes.yml`.
 
 **Local Development**
 

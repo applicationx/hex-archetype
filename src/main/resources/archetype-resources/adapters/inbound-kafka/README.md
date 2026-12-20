@@ -1,8 +1,8 @@
-# ${artifactId} Inbound Kafka Adapter
+# ${rootArtifactId} Inbound Kafka Adapter
 
 **Purpose**
 
-This module is the executable Spring Boot Kafka listener service for `${artifactId}`. It receives Kafka records and invokes application-facing behavior.
+This module is the executable Spring Boot Kafka listener service for `${rootArtifactId}`. It receives Kafka records and invokes application-facing behavior.
 
 **Owns**
 
@@ -42,7 +42,7 @@ This module is a standalone Spring Boot process. It is not loaded by `webapp` or
 
 Kafka listener startup is disabled by default through `customer.registration.kafka.enabled=false` in `adapters/inbound-kafka/src/main/resources/application.yml`. Enable it in a runtime profile or deployment configuration when a Kafka broker is available.
 
-For Kubernetes, put Kafka runtime values in Config Server under `services/${artifactId}/${artifactId}-kubernetes.yml`. Typical keys are:
+For Kubernetes, put Kafka runtime values in Config Server under `services/${rootArtifactId}/${rootArtifactId}-kubernetes.yml`. Typical keys are:
 
 ```yaml
 spring:

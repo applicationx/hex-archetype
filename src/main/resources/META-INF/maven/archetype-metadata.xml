@@ -9,10 +9,15 @@
       <defaultValue>25</defaultValue>
     </requiredProperty>
     <requiredProperty key="springBootVersion">
-      <defaultValue>4.0.6</defaultValue>
+      <defaultValue>4.2.1</defaultValue>
     </requiredProperty>
     <requiredProperty key="springCloudVersion">
-      <defaultValue>2025.1.1</defaultValue>
+      <defaultValue>2026.0.1</defaultValue>
+    </requiredProperty>
+    <!-- Maven excludes .gitignore from the archetype jar, so the template is named __gitignore__
+         and this property restores the real name. Not meant to be overridden. -->
+    <requiredProperty key="gitignore">
+      <defaultValue>.gitignore</defaultValue>
     </requiredProperty>
   </requiredProperties>
 
@@ -33,7 +38,7 @@
         <include>docs/TESTING.md</include>
         <include>deploy/appx-spring-boot/values.yaml</include>
         <include>helm/**/values.yaml</include>
-        <include>.gitignore</include>
+        <include>__gitignore__</include>
         <include>.github/workflows/**</include>
       </includes>
     </fileSet>

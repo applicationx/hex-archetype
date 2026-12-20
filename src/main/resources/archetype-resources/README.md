@@ -66,6 +66,8 @@ Swagger UI includes an OAuth2 Authorize button for ZITADEL. Set `SWAGGER_UI_OAUT
 
 The REST adapter maps application and validation failures to RFC 9457 `ProblemDetail` responses through `RestExceptionHandler`.
 
+Spring Framework 7.1 no longer fills in the `instance` field of `ProblemDetail`. Set it in the handler if clients need an identifier for the specific occurrence.
+
 Typed application exceptions belong in `application`; HTTP status codes, problem titles, problem types, and response details belong in `adapters/inbound-rest`.
 
 **OpenFeign Client**

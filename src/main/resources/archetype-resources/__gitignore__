@@ -1,5 +1,7 @@
 target/
-**/target/
+.flattened-pom.xml
+node_modules/
+webapp/src/main/frontend/dist/
 .idea/
 .vscode/
 *.iml

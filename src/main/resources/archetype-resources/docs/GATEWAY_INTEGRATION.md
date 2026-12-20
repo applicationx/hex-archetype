@@ -69,6 +69,19 @@ Template:
 
 If the public gateway path should not be `/${artifactId}`, choose the final prefix first and use it consistently in the route, security rule, token relay filter, tests, and frontend calls.
 
+The `RewritePath` filter strips the public prefix, so links the service builds itself (Swagger UI, `Location` headers) do not contain it. Spring Boot 4.2 ignores `X-Forwarded-Prefix` unless it is enabled, and Tomcat supports it only through the framework strategy. If the service must generate prefixed links, set this in its Kubernetes config and confirm the gateway sends the header:
+
+```yaml
+server:
+  request:
+    header:
+      forwarded:
+        strategy: framework
+        use-prefix: true
+```
+
+Only enable this when all traffic arrives through a trusted proxy that controls the `X-Forwarded-*` headers.
+
 **Security Rule**
 
 In `SecurityConfig.java`, add the selected gateway path prefix as authenticated:

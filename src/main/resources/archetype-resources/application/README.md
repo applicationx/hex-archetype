@@ -1,6 +1,6 @@
 # Application Module
 
-This module contains use cases and ports for `${artifactId}`. It coordinates domain behavior without knowing how requests arrive or where data is stored.
+This module contains use cases and ports for `${rootArtifactId}`. It coordinates domain behavior without knowing how requests arrive or where data is stored.
 
 **Responsibilities**
 
