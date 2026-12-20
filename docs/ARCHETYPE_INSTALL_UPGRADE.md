@@ -40,8 +40,8 @@ mvn -B -ntp archetype:generate \
   -Dversion=0.1.0-SNAPSHOT \
   -Dpackage=com.appx.sample \
   -DjavaVersion=25 \
-  -DspringBootVersion=4.0.6 \
-  -DspringCloudVersion=2025.1.1 \
+  -DspringBootVersion=4.2.1 \
+  -DspringCloudVersion=2026.0.1 \
   -DinteractiveMode=false
 ```
 
@@ -80,7 +80,7 @@ mvn -B -ntp org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy-file \
 
 ## Nexus Resolution Setup
 
-If `~/.m2/settings.xml` mirrors all repositories through `maven-public`, snapshot archetype resolution can fail if `maven-public` does not expose the snapshot. Configure the mirror to exclude `nexus-snapshots` and activate the snapshot repository directly.
+`archetype:generate` runs outside a project, where Maven only knows Central with snapshots disabled. Add an active profile with a snapshot repository. A mirror with `<mirrorOf>*</mirrorOf>` pointing at `https://maven.appx-labs.com/` works, since it serves the published snapshot; excluding `nexus-snapshots` from the mirror also works. The skill's `generate.sh` supplies the profile itself.
 
 Expected mirror shape:
 
@@ -143,8 +143,8 @@ mvn -B -ntp archetype:generate \
   -Dversion=0.1.0-SNAPSHOT \
   -Dpackage=com.appx.nexussample \
   -DjavaVersion=25 \
-  -DspringBootVersion=4.0.6 \
-  -DspringCloudVersion=2025.1.1 \
+  -DspringBootVersion=4.2.1 \
+  -DspringCloudVersion=2026.0.1 \
   -DinteractiveMode=false
 ```
 

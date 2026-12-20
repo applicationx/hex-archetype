@@ -3,10 +3,10 @@
 This repository provides a Maven archetype that generates a multi-module hexagonal architecture project for Spring Boot.
 
 Default generated stack:
-- Spring Boot: `4.0.6`
+- Spring Boot: `4.2.1`
 - Java: `25`
-- Spring Cloud: `2025.1.1`
-- springdoc-openapi: `3.0.3`
+- Spring Cloud: `2026.0.1`
+- springdoc-openapi: `3.3.0`
 - Maven: `3.9.15+`
 - Maven POM model: `4.0.0`
 - Modules: `domain`, `application`, `adapters/inbound-rest` (Spring Boot REST/OpenAPI service), `adapters/inbound-kafka` (Spring Boot Kafka listener service), `adapters/outbound-jpa`, `webapp` (Node/Vite frontend), `client`
@@ -14,6 +14,17 @@ Default generated stack:
 - AppX dev deployment: generated Dockerfile, GitHub Actions BuildKit workflow, and `helm/<artifactId>/values.yaml` for Argo CD/shared Helm chart deployment on push to `main`.
 - Gateway integration: generated `docs/GATEWAY_INTEGRATION.md` tells an AI how to wire the service into `spring-gateway-base`.
 - Local development: generated `compose.yaml`, `spring-boot-docker-compose`, and `docs/LOCAL_DEVELOPMENT.md` for PostgreSQL/Kafka-backed local runs.
+
+## Use It Through An AI Agent
+
+Point the agent at [.claude/skills/hexagonal-spring-boot/SKILL.md](.claude/skills/hexagonal-spring-boot/SKILL.md). It covers generating, adapting and upgrading projects, and includes a script that does the generation and verification.
+
+To make it available in every project for Claude Code and Codex on this machine:
+
+```bash
+ln -s "$PWD/.claude/skills/hexagonal-spring-boot" ~/.claude/skills/hexagonal-spring-boot
+ln -s "$PWD/.claude/skills/hexagonal-spring-boot" ~/.codex/skills/hexagonal-spring-boot
+```
 
 ## Prerequisites
 
@@ -42,8 +53,8 @@ mvn -B -ntp archetype:generate \
   -Dversion=0.1.0-SNAPSHOT \
   -Dpackage=com.appx.customers \
   -DjavaVersion=25 \
-  -DspringBootVersion=4.0.6 \
-  -DspringCloudVersion=2025.1.1 \
+  -DspringBootVersion=4.2.1 \
+  -DspringCloudVersion=2026.0.1 \
   -DinteractiveMode=false
 ```
 
@@ -82,7 +93,7 @@ mvn -B -ntp archetype:generate \
   -DinteractiveMode=false
 ```
 
-If Maven mirrors all repositories through `maven-public`, make sure `nexus-snapshots` is excluded from that mirror and active as a snapshot repository.
+Maven must have a repository with snapshots enabled in an active settings profile, otherwise it reports that the archetype does not exist. The skill's `generate.sh` supplies that profile itself. See the install guide for a permanent setup.
 
 ## Archetype Benefits
 

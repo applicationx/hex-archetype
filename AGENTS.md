@@ -19,7 +19,8 @@ This repository is a Maven archetype for generating local Spring Boot projects t
 ## Toolchain
 
 - Generated projects require Java 25 and Maven 3.9.15+ through the generated enforcer rules.
-- This machine currently has Maven 3.9.15 through `mise`; generated-project verification should run without skipping enforcer when Java 25 is active.
+- Run Maven through `mise` when it is not on `PATH`: `mise exec java@25 maven@3.9.16 -- mvn ...`. Do not skip the enforcer.
+- Testcontainers versions come from the Spring Boot BOM; do not pin them separately.
 - Keep archetype defaults aligned between:
   - root `README.md`
   - `src/main/resources/META-INF/maven/archetype-metadata.xml`
@@ -48,8 +49,8 @@ mvn -B -ntp archetype:generate \
   -Dversion=0.1.0-SNAPSHOT \
   -Dpackage=com.appx.customers \
   -DjavaVersion=25 \
-  -DspringBootVersion=4.0.6 \
-  -DspringCloudVersion=2025.1.1 \
+  -DspringBootVersion=4.2.1 \
+  -DspringCloudVersion=2026.0.1 \
   -DinteractiveMode=false
 ```
 
@@ -62,6 +63,9 @@ mvn -B -ntp verify
 
 ## Editing Rules
 
+- The skill in `.claude/skills/hexagonal-spring-boot` describes the generated project. Update it, including its version table and script, when the template changes.
+- The template's ignore file is named `__gitignore__`, because Maven drops `.gitignore` from the archetype jar. The `gitignore` property in `archetype-metadata.xml` restores the name.
+- In module files use `${rootArtifactId}`; `${artifactId}` does not resolve to the service name there.
 - Preserve package filtering in `archetype-metadata.xml`: Java sources that should land under the requested package must use `packaged="true"`.
 - In filtered POM templates, define `#set($d = '$')` and write `${d}{revision}` when the generated file must contain a literal Maven property reference.
 - Keep generated module dependencies pointing inward: adapters and `webapp` may depend on `application` and `domain`; `domain` must stay independent of Spring and infrastructure.
